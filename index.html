@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beutomat – Neuimker-Beutenberater | In welchem Maß soll ich anfangen?</title>
+  <style>
+    /* ==========================================================================
+       DESIGN-TOKENS & FARBPALETTE (Honiggold, Waldgrün, Warmes Cremeweiß)
+       ========================================================================== */
+    :root {
+      --bg-cream: #faf7f0;
+      --bg-card: #ffffff;
+      --bg-subtle: #f4efe4;
+      --bg-subtle-hover: #eae1cf;
+      --honey-primary: #d97706;
+      --honey-hover: #b45309;
+      --honey-light: #fef3c7;
+      --honey-border: #f59e0b;
+      --forest-dark: #1b3022;
+      --forest-mid: #274431;
+      --forest-light: #e7f0ea;
+      --forest-accent: #2e6f40;
+      --text-main: #23211e;
+      --text-muted: #5c574f;
+      --border-light: #e5dec9;
+      --bingo-bg: #eef7f0;
+      --bingo-border: #86efac;
+      --bingo-text: #166534;
+      --warn-bg: #fff7ed;
+      --warn-border: #fdba74;
+      --warn-text: #9a3412;
+      --shadow-sm: 0 2px 8px rgba(27, 48, 34, 0.06);
+      --shadow-md: 0 12px 32px rgba(27, 48, 34, 0.1);
+      --radius-lg: 20px;
+      --radius-md: 13px;
+      --radius-sm: 8px;
+      --transition: all 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 16px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .beutomat-shell {
+      width: 100%;
+      max-width: 820px;
+      margin: 10px auto 32px;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+    }
+
+    /* Kopfbereich */
+    .beutomat-header {
+      background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-mid) 100%);
+      color: #ffffff;
+      padding: 30px 28px 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .beutomat-header::after {
+      content: "";
+      position: absolute;
+      right: -30px;
+      top: -30px;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.24) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .beutomat-header h1 {
+      font-size: clamp(1.45rem, 3.6vw, 2rem);
+      font-weight: 800;
+      line-height: 1.22;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .beutomat-header p {
+      font-size: 0.96rem;
+      color: #dce4de;
+      max-width: 650px;
+    }
+
+    /* Fortschrittsbalken */
+    .progress-bar-wrap {
+      background: var(--bg-subtle);
+      padding: 14px 28px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2dac8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b, var(--honey-primary));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Hauptbereich */
+    .beutomat-body {
+      padding: 28px;
+    }
+
+    .fade-in {
+      animation: fadeSlide 0.28s ease forwards;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Intro-Karten */
+    .dimension-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 20px 0 26px;
+    }
+
+    .dim-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .dim-card-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--honey-light);
+      color: var(--honey-hover);
+      margin-bottom: 8px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .dim-card strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--forest-dark);
+      margin-bottom: 4px;
+    }
+
+    .dim-card span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: block;
+      line-height: 1.45;
+    }
+
+    /* Fragenansicht */
+    .q-meta-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--honey-hover);
+      background: var(--honey-light);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .q-meta-tag.branch-tag {
+      background: var(--forest-light);
+      color: var(--forest-accent);
+    }
+
+    .q-title {
+      font-size: clamp(1.18rem, 2.7vw, 1.44rem);
+      font-weight: 750;
+      color: var(--forest-dark);
+      margin-bottom: 8px;
+      line-height: 1.32;
+    }
+
+    .q-hint {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      background: var(--bg-subtle);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--honey-border);
+    }
+
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-card {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card);
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-family: inherit;
+      color: var(--text-main);
+    }
+
+    .option-card:hover {
+      border-color: var(--honey-border);
+      background: var(--bg-subtle);
+      transform: translateY(-1px);
+    }
+
+    .option-card.selected {
+      border-color: var(--honey-primary);
+      background: var(--honey-light);
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.14);
+    }
+
+    .opt-radio {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+      background: #ffffff;
+      transition: var(--transition);
+    }
+
+    .option-card.selected .opt-radio {
+      border-color: var(--honey-primary);
+      background: var(--honey-primary);
+      color: #ffffff;
+    }
+
+    .opt-text {
+      flex: 1;
+    }
+
+    .opt-label {
+      display: block;
+      font-weight: 650;
+      font-size: 0.98rem;
+      color: var(--forest-dark);
+      margin-bottom: 3px;
+    }
+
+    .opt-sub {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Buttons & Navigation */
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--honey-primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--honey-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--forest-dark);
+      border: 1px solid var(--border-light);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-subtle-hover);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 12px;
+      font-size: 0.88rem;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      color: var(--forest-dark);
+    }
+
+    /* ==========================================================================
+       ERGEBNISANSICHT
+       ========================================================================== */
+    .hero-result {
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+      border: 2px solid var(--honey-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--forest-dark);
+      color: #fcd34d;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.35rem, 3vw, 1.72rem);
+      font-weight: 800;
+      color: var(--forest-dark);
+      line-height: 1.25;
+    }
+
+    .hero-subtitle {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--honey-hover);
+      margin-top: 4px;
+    }
+
+    .match-badge {
+      background: var(--forest-light);
+      color: var(--forest-accent);
+      border: 1px solid #bbf7d0;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* 4-Dimensionen-Steckbrief */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .spec-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+    }
+
+    .spec-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .spec-value {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--forest-dark);
+      display: block;
+    }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .pros-cons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .pc-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .pc-box h4 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--forest-dark);
+      margin-bottom: 8px;
+    }
+
+    .pc-box ul {
+      padding-left: 18px;
+      font-size: 0.89rem;
+      color: var(--text-main);
+    }
+
+    .pc-box li {
+      margin-bottom: 5px;
+    }
+
+    /* Bingo- / Kompatibilitäts-Karten */
+    .bridges-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .bridge-card {
+      background: var(--bingo-bg);
+      border: 1px solid var(--bingo-border);
+      border-left: 5px solid var(--forest-accent);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+    }
+
+    .bridge-card.warn-card {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      border-left-color: var(--honey-primary);
+    }
+
+    .bridge-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--bingo-text);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bridge-card.warn-card .bridge-title {
+      color: var(--warn-text);
+    }
+
+    .bridge-text {
+      font-size: 0.9rem;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    /* Ranking Top-4 Alternativen */
+    .ranking-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+
+    .ranking-box h3 {
+      font-size: 1.05rem;
+      color: var(--forest-dark);
+      margin-bottom: 14px;
+    }
+
+    .alt-item {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .alt-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .alt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .alt-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--forest-dark);
+    }
+
+    .alt-pct {
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .alt-bar-bg {
+      width: 100%;
+      height: 7px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .alt-bar-fill {
+      height: 100%;
+      background: var(--forest-accent);
+      border-radius: 999px;
+    }
+
+    .alt-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--forest-dark);
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 8px;
+      }
+      .beutomat-header,
+      .beutomat-body {
+        padding: 20px 16px;
+      }
+      .progress-bar-wrap {
+        padding: 12px 16px;
+      }
+      .nav-footer .btn {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="beutomat-shell" id="beutomatApp">
+    <!-- Kopfbereich -->
+    <header class="beutomat-header">
+      <div class="header-badge">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+        </svg>
+        Beutomat • Neuimker-Beratung
+      </div>
+      <h1>In welchem Maß soll ich anfangen?</h1>
+      <p>Beantworte ein paar ehrliche Fragen aus deinem Alltag – ganz ohne Imker-Vorwissen. Der Beutomat kombiniert Brutraum, Honigraum-Gewicht und Bauweise zu deinem passenden System.</p>
+    </header>
+
+    <!-- Fortschrittsbalken -->
+    <div class="progress-bar-wrap hidden" id="progressWrap">
+      <div class="progress-top">
+        <span id="progressLabel">Schritt 1</span>
+        <span id="progressPct">0 %</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Inhalt -->
+    <main class="beutomat-body">
+      <!-- Startscreen -->
+      <section id="introView" class="fade-in">
+        <h2 style="font-size: 1.22rem; color: var(--forest-dark); margin-bottom: 8px;">
+          4 Dimensionen statt theoretischer Glaubenskriege
+        </h2>
+        <p style="font-size: 0.95rem; color: var(--text-muted);">
+          Statt dich nach Fachbegriffen zu fragen, die man am Anfang noch gar nicht einschätzen kann, prüft der Beutomat deine echten Rahmenbedingungen:
+        </p>
+
+        <div class="dimension-grid">
+          <div class="dim-card">
+            <div class="dim-card-icon">1</div>
+            <strong>Ergonomie & Gewicht</strong>
+            <span>Der Bierkasten-Check (~18–20 kg) entscheidet ehrlich über Ganz-, Flach- oder Halbzargen im Honigraum.</span>
+          </div>
+          <div class="dim-card">
+            <div class="dim-card-icon">2</div>
+            <strong>Standort & Kofferraum</strong>
+            <span>Zugang von hinten oder seitlich (Warm-/Kaltbau) sowie Breite beim Transport im Auto.</span>
+          </div>
+          <div class="dim-card">
+            <div class="dim-card-icon">3</div>
+            <strong>Material & Werkstatt</strong>
+            <span>Natürliches Holz (inkl. Selbstbau-Option) oder leichtes, abwaschbares High-Tech (Nicot / Segeberger).</span>
+          </div>
+          <div class="dim-card">
+            <div class="dim-card-icon">4</div>
+            <strong>Kompatibilitäts-Brücken</strong>
+            <span>Vorhandene Zargen, Imkerpate und Bienen-Herkunft (Ableger vs. Kunstschwarm) werden klug verknüpft.</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="startBtn">
+          Beutomat starten (ca. 2 Minuten)
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </section>
+
+      <!-- Fragen-View -->
+      <section id="questionView" class="hidden"></section>
+
+      <!-- Ergebnis-View -->
+      <section id="resultView" class="hidden"></section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">Zusammenfassung in die Zwischenablage kopiert!</div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. MAGAZIN-FAMILIEN & BEUTENSYSTEME (BASIS-KATALOG)
+     * ============================================================================
+     */
+    const SYSTEMS = {
+      dadant_us_10: {
+        id: "dadant_us_10",
+        name: "Dadant US 10er (Holz)",
+        family: "10er-System (Langstroth-Grundmaß)",
+        broodConcept: "Großraum-Brutraum (1,5) mit Schied",
+        materialType: "Holz (falzlos)",
+        localWabenAvailable: true,
+        is10er: true,
+        is12er: false,
+        squareWarmbauCapable: false,
+        woodSelfBuild: true,
+        plasticEasyCare: false,
+        summary:
+          "Die 10er Dadant US kombiniert einen ungeteilten Großraum-Brutraum mit der schlanken Grundfläche des internationalen Langstroth-Standards. Ideal für rückenschonendes Arbeiten und bequemen Transport.",
+        pros: [
+          "Ungeteilter Brutraum: übersichtliche Schwarmkontrolle an wenigen Brutwaben mit Schied",
+          "Schlanke 10er-Breite: zwei Beuten passen nebeneinander in viele Kombis/Transporter",
+          "Falzlose Bauweise: voll kompatibel mit Langstroth-Böden, Deckeln und Zubehör"
+        ],
+        cons: [
+          "Zwei verschiedene Rähmchenmaße zwischen Brutraum und Honigraum",
+          "Große Brutwaben passen nicht in kleine 3-Waben-Einsteigerschleudern (für Honigräume aber ideal)"
+        ]
+      },
+      dadant_us_12: {
+        id: "dadant_us_12",
+        name: "Dadant US 12er (Holz)",
+        family: "12er-System (Quadratisches Großraum-Maß)",
+        broodConcept: "Großraum-Brutraum (1,5) mit Schied",
+        materialType: "Holz (falzlos)",
+        localWabenAvailable: true,
+        is10er: false,
+        is12er: true,
+        squareWarmbauCapable: true,
+        woodSelfBuild: true,
+        plasticEasyCare: false,
+        summary:
+          "Der Klassiker unter den Großraumbeuten: Durch die quadratische Grundfläche (509 × 509 mm) lässt sich die Beute sowohl im Kaltbau als auch im Warmbau aufstellen und bietet maximalen Raum für starke Völker.",
+        pros: [
+          "Quadratisches Maß: flexibel drehbar für Warmbau (Arbeiten von hinten) oder Kaltbau",
+          "Viel Platz im Brutraum für Schied-Führung, Futterwaben und starke Volksentwicklung",
+          "Solides Eigengewicht – steht auch auf windigen Freiständen stabil"
+        ],
+        cons: [
+          "Relativ breit – im Kofferraum passt meist nur eine Beute nebeneinander",
+          "Zwei unterschiedliche Rähmchenmaße (Brutraum vs. Honigraum)"
+        ]
+      },
+      dadant_blatt_nicot_10: {
+        id: "dadant_blatt_nicot_10",
+        name: "Dadant Blatt 10er (Nicot Kunststoff)",
+        family: "10er-System (Dadant Blatt)",
+        broodConcept: "Großraum-Brutraum mit Schied",
+        materialType: "Kunststoff (Nicot, lebensmittelecht)",
+        localWabenAvailable: false,
+        is10er: true,
+        is12er: false,
+        squareWarmbauCapable: false,
+        woodSelfBuild: false,
+        plasticEasyCare: true,
+        summary:
+          "Extrem maßhaltiges, leichtes und komplett abwaschbares High-Tech-System aus Frankreich. Kein Streichen, kein Verziehen, extrem geringes Eigengewicht der Zargen – ideal mit Kunstschwärmen.",
+        pros: [
+          "Sehr geringes Eigengewicht der leeren Zargen und extrem leicht zu reinigen/desinfizieren",
+          "Out-of-the-box 100 % maßhaltig, kein Streichen oder Holzpflege nötig",
+          "Schlanke 10er-Breite für einfachen Transport"
+        ],
+        cons: [
+          "Ableger auf fertigen Dadant-Blatt-Waben sind in Deutschland kaum zu bekommen (Start per Kunstschwarm empfohlen)",
+          "Nicht für Holz-Selbstbau geeignet"
+        ]
+      },
+      dadant_blatt_nicot_12: {
+        id: "dadant_blatt_nicot_12",
+        name: "Dadant Blatt 12er (Nicot Kunststoff)",
+        family: "12er-System (Quadratisches Dadant Blatt)",
+        broodConcept: "Großraum-Brutraum mit Schied",
+        materialType: "Kunststoff (Nicot, lebensmittelecht)",
+        localWabenAvailable: false,
+        is10er: false,
+        is12er: true,
+        squareWarmbauCapable: true,
+        woodSelfBuild: false,
+        plasticEasyCare: true,
+        summary:
+          "Verbindet die quadratische Großraum-Geometrie (Warm- und Kaltbau möglich) mit dem ultraleichten, pflegeleichten Nicot-Kunststoffsystem.",
+        pros: [
+          "Quadratisches Grundmaß: sowohl im Warmbau (von hinten) als auch Kaltbau nutzbar",
+          "Ultraleicht im Handling, wetterfest und hygienisch abwaschbar",
+          "Großzügiges Brutraumvolumen für starke Völker"
+        ],
+        cons: [
+          "Fertige Ableger auf Waben in Deutschland selten (Kunstschwarm einplanen)",
+          "Breitere Grundfläche im Kofferraum"
+        ]
+      },
+      zander_10: {
+        id: "zander_10",
+        name: "Zander 1,0 (einräumiger Brutraum)",
+        family: "10er-System (Zander)",
+        broodConcept: "1,0 Ganzzarge (einräumig geführt)",
+        materialType: "Holz (falzlos nach Liebig / klassisch)",
+        localWabenAvailable: true,
+        is10er: true,
+        is12er: false,
+        squareWarmbauCapable: false,
+        woodSelfBuild: true,
+        plasticEasyCare: false,
+        summary:
+          "Der süddeutsche Standard – einräumig im Brutraum geführt bleibt die Schwarmkontrolle übersichtlich, während du überall in der Region problemlos Völker, Ableger und Zubehör bekommst.",
+        pros: [
+          "Beste regionale Verfügbarkeit von Ablegern und Vollvölkern auf Waben",
+          "Einräumig im Brutraum geführt: nur 10 Brutwaben bei der Durchsicht zu prüfen",
+          "Einfache falzlose Holzbauweise – ideal auch für spätere Eigenbauten"
+        ],
+        cons: [
+          "Bei Ganzzargen-Honigräumen hohes Gewicht (ca. 25–30 kg) – daher oft besser mit Flach- oder Halbzargen im Honigraum kombinieren"
+        ]
+      },
+      zadant: {
+        id: "zadant",
+        name: "Zadant (Zander 1,5 Großraum)",
+        family: "10er-System (Zander-Länge, 1,5er Höhe)",
+        broodConcept: "Großraum-Brutraum (1,5) mit Schied",
+        materialType: "Holz (falzlos)",
+        localWabenAvailable: true,
+        is10er: true,
+        is12er: false,
+        squareWarmbauCapable: false,
+        woodSelfBuild: true,
+        plasticEasyCare: false,
+        summary:
+          "Das Beste aus Zander und Dadant: Du erhältst einen ungeteilten Großraum-Brutraum, bleibst aber bei Böden, Deckeln und Honigräumen zu 100 % kompatibel zum Zander-System.",
+        pros: [
+          "Ungeteilter Brutraum mit Schied-Führung wie bei Dadant",
+          "Volle Kompatibilität zu Zander-Böden, -Deckeln und -Honigzargen",
+          "Vorhandene Zander-Zargen lassen sich einfach umrüsten oder als Honigräume nutzen"
+        ],
+        cons: [
+          "Brutwaben haben Sonderhöhe (285 mm) – Ableger meist auf normalem Zander übernehmen und auf Zadant umwohnen"
+        ]
+      },
+      zander_flach: {
+        id: "zander_flach",
+        name: "Zander-Flachzargen-System",
+        family: "10er-System (Zander flach / 2/3)",
+        broodConcept: "Flachzargen-Betriebsweise (einheitliches Maß)",
+        materialType: "Holz (falzlos)",
+        localWabenAvailable: true,
+        is10er: true,
+        is12er: false,
+        squareWarmbauCapable: false,
+        woodSelfBuild: true,
+        plasticEasyCare: false,
+        summary:
+          "Konsequenter Leichtbau im Zander-Grundmaß: Alle Zargen (Brut- und Honigraum) sind flach und bleiben selbst voll mit Honig gut tragbar.",
+        pros: [
+          "Nur ein einziges, handliches Rähmchenmaß für Brut- und Honigraum",
+          "Keine schweren 30-kg-Zargen – ideal für dauerhaft rückenschonendes Arbeiten",
+          "Kompatibel mit Zander-Böden, -Deckeln und Vereinsschleudern"
+        ],
+        cons: [
+          "Mehr Zargen und mehr Rähmchen pro Volk nötig (höherer Material- und Rähmchenaufwand)"
+        ]
+      },
+      dnm_10: {
+        id: "dnm_10",
+        name: "Deutsch Normalmaß (DNM 1,0 – z. B. Segeberger / Holz)",
+        family: "11er/12er-System (DNM quadratisch)",
+        broodConcept: "1,0 Ganzzarge (einräumig geführt)",
+        materialType: "Hartschaum (Segeberger) oder Holz",
+        localWabenAvailable: true,
+        is10er: false,
+        is12er: true,
+        squareWarmbauCapable: true,
+        woodSelfBuild: true,
+        plasticEasyCare: true,
+        summary:
+          "Der nord- und mitteldeutsche Klassiker. Besonders als quadratische Segeberger Beute extrem flexibel im Warm- oder Kaltbau aufstellbar und mit riesiger Völker-Verfügbarkeit.",
+        pros: [
+          "Quadratisches Grundmaß (Segeberger): Warmbau (von hinten) oder Kaltbau frei wählbar",
+          "Sehr gute Isolierung und geringes Eigengewicht in der Hartschaum-Variante",
+          "Fertige Ableger und Vollvölker auf DNM-Waben sind fast überall leicht erhältlich"
+        ],
+        cons: [
+          "Volle DNM-Ganzzargen im Honigraum wiegen 25–30 kg (Empfehlung: DNM-Halb- oder Flachzargen für den Honigraum)"
+        ]
+      },
+      dnm_15: {
+        id: "dnm_15",
+        name: "Deutsch Normal 1,5 (DN 1,5 – Segeberger / Holz)",
+        family: "11er/12er-System (DNM quadratisch, Großraum)",
+        broodConcept: "Großraum-Brutraum (DN 1,5) mit Schied",
+        materialType: "Hartschaum (Segeberger) oder Holz",
+        localWabenAvailable: true,
+        is10er: false,
+        is12er: true,
+        squareWarmbauCapable: true,
+        woodSelfBuild: false,
+        plasticEasyCare: true,
+        summary:
+          "Großraum-Brutnest nach Dadant-Prinzip kombiniert mit der vollen Kompatibilität und Warmbau-Fähigkeit des Deutsch-Normal-Systems.",
+        pros: [
+          "Ungeteilter Großraum-Brutraum mit Schied bei gleichzeitig voller DNM-Kompatibilität oben",
+          "Quadratische Grundfläche erlaubt Warmbau (ideal bei engem Bienenhaus / Wand)",
+          "Beste Isolierung und leichtes Zargengewicht bei Segeberger"
+        ],
+        cons: [
+          "Zwei verschiedene Rähmchenhöhen (DN 1,5 Brutraum vs. DNM Honigraum)"
+        ]
+      },
+      dnm_flach: {
+        id: "dnm_flach",
+        name: "DNM-Flachzargen-System",
+        family: "11er/12er-System (DNM flach)",
+        broodConcept: "Flachzargen-Betriebsweise (einheitliches Maß)",
+        materialType: "Hartschaum (Segeberger) oder Holz",
+        localWabenAvailable: true,
+        is10er: false,
+        is12er: true,
+        squareWarmbauCapable: true,
+        woodSelfBuild: true,
+        plasticEasyCare: true,
+        summary:
+          "Alle Zargen im handlichen Flachmaß auf Basis von Deutsch Normal – leicht im Gewicht, quadratisch im Warm-/Kaltbau einsetzbar und einheitlich im Wabenmaß.",
+        pros: [
+          "Einheitliches, leichtes Rähmchenmaß für Brut- und Honigraum",
+          "Quadratische Grundfläche für Warmbau oder Kaltbau nutzbar",
+          "Passt problemlos in jede Standard-Honigschleuder"
+        ],
+        cons: [
+          "Mehr Einzelzargen und Rähmchen pro Volk als bei einem 1,5er Großraum"
+        ]
+      },
+      langstroth_10: {
+        id: "langstroth_10",
+        name: "Langstroth (1,0 / Flachzargen-System)",
+        family: "10er-System (Internationaler Standard)",
+        broodConcept: "Flachzargen (2/3) oder 1,0 einräumig",
+        materialType: "Holz (falzlos)",
+        localWabenAvailable: false,
+        is10er: true,
+        is12er: false,
+        squareWarmbauCapable: false,
+        woodSelfBuild: true,
+        plasticEasyCare: false,
+        summary:
+          "Das weltweit meistverbreitete Magazinsystem: extrem einfach in der falzlosen Konstruktion, ideal für den Selbstbau und zu 100 % kompatibel zu Dadant US 10er.",
+        pros: [
+          "Maximale Kompatibilität mit Dadant US 10er (identische Außenmaße von Böden und Deckeln)",
+          "Als 2/3-Langstroth-Flachzarge eines der ergonomischsten Einheitssysteme überhaupt",
+          "Simpelste falzlose Kistenkonstruktion – perfekt für die eigene Holzwerkstatt"
+        ],
+        cons: [
+          "Völker auf fertigen Langstroth-Waben sind in Deutschland seltener (Start über Kunstschwarm oder Zander/Dadant-Brücke)"
+        ]
+      }
+    };
+
+    /**
+     * ============================================================================
+     * 2. DYNAMISCHER FRAGENKATALOG (ALLTAGSBEZOGEN & MIT VERZWEIGUNGEN)
+     * ============================================================================
+     */
+    const QUESTIONS = [
+      {
+        id: "existing_gear",
+        category: "Schritt 1 • Ausgangslage",
+        title: "Hast du bereits Beuten, Zargen oder Rähmchen zur Verfügung?",
+        hint: "Manchmal hat man schon Kisten geerbt, geschenkt bekommen oder günstig übernommen – das nutzen wir als sinnvolle Basis, statt alles neu zu kaufen.",
+        options: [
+          {
+            id: "none",
+            label: "Nein, ich starte komplett bei null",
+            sub: "Ich bin völlig frei in der Wahl meines ersten Systems."
+          },
+          {
+            id: "yes",
+            label: "Ja, ich habe bereits Zargen oder Beuten übernommen",
+            sub: "Wir schauen im nächsten Schritt kurz, welches Maß schon da ist."
+          }
+        ]
+      },
+      {
+        id: "existing_gear_type",
+        isBranch: true,
+        showIf: (ans) => ans.existing_gear === "yes",
+        category: "Nachfrage • Vorhandenes Material",
+        title: "Welches Material oder Maß ist bei dir schon vorhanden?",
+        hint: "Keine Sorge: Auch wenn du z. B. alte Zander-Zargen hast, musst du später keine schweren Ganzzargen-Honigräume heben.",
+        options: [
+          {
+            id: "zander",
+            label: "Zander-Zargen / -Beuten",
+            sub: "Können als einräumiger Brutraum, umgerüstet als Zadant oder mit flachen Honigräumen genutzt werden."
+          },
+          {
+            id: "dnm",
+            label: "Deutsch Normalmaß (DNM / Segeberger)",
+            sub: "Lässt sich super mit DNM 1,5 oder leichten DNM-Halb-/Flachzargen kombinieren."
+          },
+          {
+            id: "dadant_langstroth",
+            label: "Dadant US oder Langstroth",
+            sub: "Beide teilen sich im 10er-System dieselben Außenmaße."
+          },
+          {
+            id: "other",
+            label: "Anderes Maß / bin mir unsicher",
+            sub: "Wir planen so, dass dein neues System sauber für sich funktioniert."
+          }
+        ]
+      },
+      {
+        id: "location_access",
+        category: "Schritt 2 • Standort & Platz",
+        title: "Wo sollen deine Bienen stehen?",
+        hint: "Der Platz rund um die Beute entscheidet, von welcher Seite du später bequem arbeiten kannst.",
+        options: [
+          {
+            id: "open",
+            label: "Frei im Garten, auf einer Wiese oder Streuobstwiese",
+            sub: "Ich kann rund um die Kiste gehen und bequem von der Seite oder von hinten arbeiten."
+          },
+          {
+            id: "tight",
+            label: "Eng an einer Wand, Hecke, auf einem Balkon oder im Bienenhaus",
+            sub: "Der Platz rund um die Beute ist begrenzt – wir prüfen kurz die Arbeitsrichtung."
+          }
+        ]
+      },
+      {
+        id: "work_direction",
+        isBranch: true,
+        showIf: (ans) => ans.location_access === "tight",
+        category: "Nachfrage • Arbeitsrichtung",
+        title: "Von welcher Seite kommst du an dem engen Standort an die Kisten heran?",
+        hint: "Bei quadratischen Beuten (z. B. 12er Dadant oder Segeberger DNM) kannst du die Zargen einfach um 90° drehen (Warmbau) und bequem von hinten arbeiten.",
+        options: [
+          {
+            id: "from_behind",
+            label: "Nur von hinten (vorne fliegen die Bienen raus, seitlich ist kein Platz)",
+            sub: "Typisch für Bienenhaus, Schuppen oder schmale Nische → quadratische Beuten im Warmbau sind hier ideal."
+          },
+          {
+            id: "from_side",
+            label: "Ich kann seitlich neben der Kiste stehen",
+            sub: "Klassische Arbeitsweise von der Seite (Kaltbau) ist problemlos möglich."
+          },
+          {
+            id: "low_ceiling",
+            label: "Nach oben ist wenig Platz (niedriges Dach / Balkonbrüstung)",
+            sub: "Die Beute sollte nicht zu hoch in die Höhe wachsen."
+          }
+        ]
+      },
+      {
+        id: "body_height",
+        category: "Schritt 3 • Körpergröße",
+        title: "Wie groß bist du ungefähr?",
+        hint: "Eine hohe Magazinbeute (Boden + Brutraum + 2–3 Honigräume) erreicht schnell 1,30 m bis 1,60 m Höhe – die oberste Zarge muss sicher gehoben werden können.",
+        options: [
+          {
+            id: "under_165",
+            label: "Unter 1,65 m",
+            sub: "Flachere Aufbauten und niedrigere Honigzargen sorgen für entspanntes Arbeiten auf Brusthöhe."
+          },
+          {
+            id: "165_180",
+            label: "1,65 m bis 1,80 m",
+            sub: "Gute Standard-Arbeitshöhe für die meisten gängigen Magazin-Kombinationen."
+          },
+          {
+            id: "over_180",
+            label: "Über 1,80 m",
+            sub: "Auch etwas höhere Zargenstapel lassen sich ergonomisch noch gut greifen."
+          }
+        ]
+      },
+      {
+        id: "beer_crate_test",
+        category: "Schritt 4 • Der ehrliche Bierkasten-Test",
+        title: "Stell dir vor, du hebst einen vollen Bierkasten (~18–20 kg) vom Boden bis auf Brusthöhe – wie fühlt sich das an?",
+        hint: "Realitäts-Check: Eine volle 1,0 Ganzzarge (Zander/DNM) wiegt ca. 25–32 kg. Eine 2/3 Flachzarge wiegt ca. 14–18 kg, eine 0,5 Halbzarge ca. 10–13 kg.",
+        options: [
+          {
+            id: "heavy_ok",
+            label: "Geht locker – auch 5- bis 10-mal hintereinander",
+            sub: "Ich bin körperlich fit und habe kein Problem mit 25–30 kg schweren Ganzzargen-Honigräumen."
+          },
+          {
+            id: "medium_ok",
+            label: "Ein- bis zweimal okay, aber danach wird es kritisch für den Rücken",
+            sub: "Meine Honigzargen sollten realistisch unter 18 kg bleiben (2/3 Flachzarge)."
+          },
+          {
+            id: "light_only",
+            label: "Schwere Lasten auf Brusthöhe möchte ich konsequent vermeiden",
+            sub: "Lieber etwas öfter abnehmen, dafür handliche 10–13 kg (0,5 Halbzarge)."
+          }
+        ]
+      },
+      {
+        id: "trunk_width",
+        category: "Schritt 5 • Transport & Kofferraum",
+        title: "Wie viel Platz bietet dein Auto, wenn du mal Beuten oder Honigräume transportierst?",
+        hint: "Die lichte Breite im Kofferraum entscheidet oft darüber, ob zwei 10er-Zargen nebeneinander passen oder nur eine breitere 12er-Beute.",
+        options: [
+          {
+            id: "wide_trunk",
+            label: "Breiter Kofferraum (Kombi, SUV, Bus oder Anhänger)",
+            sub: "Zwei 10er-Zargen (ca. 42–43 cm breit) passen problemlos nebeneinander."
+          },
+          {
+            id: "narrow_trunk",
+            label: "Schmaler Kofferraum / Kleinwagen / Limousine",
+            sub: "Es passt meist nur eine Kiste nebeneinander – 12er-Systeme oder Segeberger nutzen die Breite optimal."
+          },
+          {
+            id: "no_car_transport",
+            label: "Transport im Auto spielt für mich kaum eine Rolle",
+            sub: "Die Bienen bleiben dauerhaft am festen Standort."
+          }
+        ]
+      },
+      {
+        id: "material_feel",
+        category: "Schritt 6 • Material & Pflege",
+        title: "Welches Material fühlt sich für dich im Alltag besser an?",
+        hint: "Beide Welten funktionieren hervorragend – es ist vor allem eine Frage deiner persönlichen Vorliebe beim Anfassen und Reinigen.",
+        options: [
+          {
+            id: "wood",
+            label: "Natürliches Holz",
+            sub: "Klassisch, diffusionsoffen, gut reparierbar und optisch schön im Garten."
+          },
+          {
+            id: "plastic_foam",
+            label: "Ultraleicht & abwaschbar (Kunststoff / Hartschaum wie Nicot oder Segeberger)",
+            sub: "Sehr geringes Leergewicht, kein Streichen nötig und hygienisch leicht zu reinigen."
+          },
+          {
+            id: "either",
+            label: "Ist mir egal – Hauptsache das Gesamtsystem passt",
+            sub: "Sowohl Holz als auch Kunststoff/Hartschaum kommen infrage."
+          }
+        ]
+      },
+      {
+        id: "diy_workshop",
+        category: "Schritt 7 • Werkstatt & Selberbau",
+        title: "Bist du eher Typ „Auspacken & loslegen“ oder baust du gern selbst?",
+        hint: "Wer langfristig Zargen oder Böden selbst bauen möchte, fährt mit einfachen, falzlosen Holzkisten deutlich entspannter.",
+        options: [
+          {
+            id: "out_of_box",
+            label: "Auspacken, loslegen, alles muss out-of-the-box maßhaltig passen",
+            sub: "Ich möchte fertige, präzise Systemteile kaufen (inkl. Nicot oder Segeberger)."
+          },
+          {
+            id: "diy_wood",
+            label: "Ich habe eine Holzwerkstatt und will langfristig Zargen/Böden selbst bauen",
+            sub: "Einfache, falzlose Holzkisten ohne komplizierte Fräsungen sind klar im Vorteil."
+          }
+        ]
+      },
+      {
+        id: "bee_source",
+        category: "Schritt 8 • Bezugsquelle für die ersten Bienen",
+        title: "Wie möchtest du deine ersten Bienenvölker bekommen?",
+        hint: "Wichtiger Praxis-Check: Ableger auf fertigen Waben gibt es fast nur in lokal gängigen Maßen. Mit einem Kunstschwarm bist du bei jedem Maß völlig frei.",
+        options: [
+          {
+            id: "on_combs",
+            label: "Ableger oder Vollvölker auf fertigen Waben aus der Region übernehmen",
+            sub: "Filtert auf Maße, in denen man problemlos Völker auf Waben kaufen kann (Zander, DNM, Dadant US)."
+          },
+          {
+            id: "swarms",
+            label: "Start mit Kunstschwärmen oder Kehrschwärmen",
+            sub: "Komplett freie Maßwahl – die Bienen bauen ihr neues Wabenwerk direkt in dein Wunschmaß."
+          },
+          {
+            id: "open_source",
+            label: "Noch offen / beides ist für mich gut vorstellbar",
+            sub: "Ich mache den Start vom passenden Beutensystem abhängig."
+          }
+        ]
+      },
+      {
+        id: "mentor_exists",
+        category: "Schritt 9 • Unterstützung & Umfeld",
+        title: "Hast du einen Imkerpaten oder jemanden Erfahrenen an deiner Seite?",
+        hint: "Ein Pate muss nicht dein exakt gleiches Maß bestimmen – oft gibt es smarte Kompatibilitäten, die man auf den ersten Blick gar nicht sieht.",
+        options: [
+          {
+            id: "yes",
+            label: "Ja, ich habe einen Imkerpaten / Ansprechpartner",
+            sub: "Wir prüfen gleich, ob sich sinnvolle Kompatibilitäts-Brücken nutzen lassen."
+          },
+          {
+            id: "no",
+            label: "Nein, ich starte eigenständig / über einen Anfängerkurs",
+            sub: "Kein Problem – dein System richtet sich dann zu 100 % nach dir."
+          }
+        ]
+      },
+      {
+        id: "mentor_system",
+        isBranch: true,
+        showIf: (ans) => ans.mentor_exists === "yes",
+        category: "Nachfrage • Paten-Kompatibilität",
+        title: "Weißt du, welches Maß dein Pate nutzt?",
+        hint: "Auch wenn dein Pate z. B. Herold oder Langstroth nutzt, musst du nicht zwingend genau dieselbe Beute kaufen.",
+        options: [
+          { id: "zander", label: "Zander", sub: "Kompatibel mit Zander, Zadant und Zander-Flachzargen." },
+          { id: "dnm", label: "Deutsch Normalmaß (DNM / Segeberger)", sub: "Kompatibel mit DNM 1,0, DN 1,5 und DNM-Flachzargen." },
+          { id: "herold", label: "Heroldbeute", sub: "Herold fasst sowohl Zander als auch DNM!" },
+          { id: "langstroth", label: "Langstroth", sub: "Teilt sich im 10er-System Außenmaße mit Dadant US 10er." },
+          { id: "dadant_us", label: "Dadant US", sub: "Direkte Kompatibilität zu Dadant US 10er/12er." },
+          { id: "dadant_blatt", label: "Dadant Blatt (z. B. Nicot)", sub: "Direkte Kompatibilität zu Dadant Blatt." },
+          { id: "unknown", label: "Weiß ich noch nicht / spielt keine Rolle", sub: "Wir bewerten unabhängig vom Paten." }
+        ]
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * 3. STATE & DYNAMISCHE NAVIGATION
+     * ============================================================================
+     */
+    const state = {
+      started: false,
+      finished: false,
+      currentQuestionId: QUESTIONS[0].id,
+      answers: {}
+    };
+
+    const introView = document.getElementById("introView");
+    const questionView = document.getElementById("questionView");
+    const resultView = document.getElementById("resultView");
+    const progressWrap = document.getElementById("progressWrap");
+    const progressLabel = document.getElementById("progressLabel");
+    const progressPct = document.getElementById("progressPct");
+    const progressFill = document.getElementById("progressFill");
+    const toast = document.getElementById("toast");
+
+    // Ermittelt die aktuell sichtbare Fragenliste basierend auf den bisherigen Antworten
+    function getActiveQuestions() {
+      return QUESTIONS.filter((q) => !q.showIf || q.showIf(state.answers));
+    }
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      state.started = true;
+      state.finished = false;
+      state.currentQuestionId = QUESTIONS[0].id;
+      render();
+    });
+
+    /**
+     * ============================================================================
+     * 4. DIE 4-DIMENSIONEN-AUSWERTUNG & KOMPATIBILITÄTS-RESOLVER
+     * ============================================================================
+     */
+    function evaluateBeutomat() {
+      const ans = state.answers;
+
+      // Dimension C: Empfohlene Honigraum-Höhe objektiv aus Bierkasten-Test & Körpergröße ableiten
+      let honeySuper = {
+        code: "2/3 Flachzarge",
+        weightInfo: "ca. 14–18 kg gefüllt",
+        reason: "Die optimale Balance aus zügiger Ernte und rückenschonendem Gewicht."
+      };
+
+      if (ans.beer_crate_test === "heavy_ok" && ans.body_height !== "under_165") {
+        honeySuper = {
+          code: "1,0 Ganzzarge (oder 2/3 Flachzarge)",
+          weightInfo: "ca. 25–30 kg gefüllt (1,0)",
+          reason: "Dein Bierkasten-Check und deine Körpergröße erlauben auch volle Ganzzargen im Honigraum."
+        };
+      } else if (ans.beer_crate_test === "light_only" || (ans.beer_crate_test === "medium_ok" && ans.body_height === "under_165")) {
+        honeySuper = {
+          code: "0,5 Halbzarge",
+          weightInfo: "ca. 10–13 kg gefüllt",
+          reason: "Schont deinen Rücken konsequent und hält die Arbeitshöhe auch bei mehreren Zargen angenehm."
+        };
+      }
+
+      // Dimension D: Aufstellungsart (Warmbau vs. Kaltbau)
+      const needsWarmbau = ans.location_access === "tight" && ans.work_direction === "from_behind";
+      const lowCeiling = ans.location_access === "tight" && ans.work_direction === "low_ceiling";
+
+      // Punktekonto für alle 11 Magazin-Systeme
+      const scores = {};
+      Object.keys(SYSTEMS).forEach((k) => {
+        scores[k] = 10; // Solide Ausgangsbasis
+      });
+
+      // --- Regel 1: Vorhandenes Material ---
+      if (ans.existing_gear === "yes") {
+        if (ans.existing_gear_type === "zander") {
+          scores.zander_10 += 12;
+          scores.zadant += 14;
+          scores.zander_flach += 10;
+        } else if (ans.existing_gear_type === "dnm") {
+          scores.dnm_10 += 12;
+          scores.dnm_15 += 14;
+          scores.dnm_flach += 10;
+        } else if (ans.existing_gear_type === "dadant_langstroth") {
+          scores.dadant_us_10 += 13;
+          scores.langstroth_10 += 12;
+          scores.dadant_us_12 += 8;
+        }
+      }
+
+      // --- Regel 2: Standort & Warmbau-Fähigkeit ---
+      if (needsWarmbau) {
+        Object.values(SYSTEMS).forEach((sys) => {
+          if (sys.squareWarmbauCapable) {
+            scores[sys.id] += 11; // Quadratische Systeme (12er Dadant, Segeberger DNM) glänzen hier
+          } else {
+            scores[sys.id] -= 4;
+          }
+        });
+      }
+      if (lowCeiling) {
+        // Großraum + flache Honigräume baut niedriger als mehrzargige Türme
+        scores.dadant_us_10 += 5;
+        scores.dadant_us_12 += 5;
+        scores.dadant_blatt_nicot_10 += 5;
+        scores.dadant_blatt_nicot_12 += 5;
+        scores.zadant += 4;
+        scores.dnm_15 += 4;
+      }
+
+      // --- Regel 3: Bierkasten-Test & Körpergröße (Ergonomie im Brut- & Honigraum) ---
+      if (ans.beer_crate_test === "light_only") {
+        // Flachzargen-Systeme und Großraum mit Halbzargen-Honigräumen bevorzugen
+        scores.zander_flach += 7;
+        scores.dnm_flach += 7;
+        scores.langstroth_10 += 6;
+        scores.dadant_us_10 += 6;
+        scores.dadant_blatt_nicot_10 += 6;
+        scores.dnm_15 += 5;
+        scores.zadant += 5;
+      } else if (ans.beer_crate_test === "medium_ok") {
+        scores.dadant_us_10 += 6;
+        scores.dadant_us_12 += 5;
+        scores.dadant_blatt_nicot_10 += 6;
+        scores.zadant += 6;
+        scores.dnm_15 += 6;
+        scores.zander_flach += 5;
+        scores.dnm_flach += 5;
+      } else if (ans.beer_crate_test === "heavy_ok") {
+        scores.zander_10 += 6;
+        scores.dnm_10 += 6;
+        scores.dadant_us_12 += 5;
+        scores.dadant_us_10 += 4;
+      }
+
+      if (ans.body_height === "under_165") {
+        // Kompakte Gesamthöhe bevorzugen
+        scores.dadant_us_10 += 4;
+        scores.dadant_blatt_nicot_10 += 4;
+        scores.zadant += 3;
+        scores.dnm_15 += 3;
+      }
+
+      // --- Regel 4: Kofferraum-Breite (10er vs. 12er) ---
+      if (ans.trunk_width === "wide_trunk") {
+        Object.values(SYSTEMS).forEach((sys) => {
+          if (sys.is10er) scores[sys.id] += 6; // 2x 10er nebeneinander möglich
+        });
+      } else if (ans.trunk_width === "narrow_trunk") {
+        Object.values(SYSTEMS).forEach((sys) => {
+          if (sys.is12er) scores[sys.id] += 4; // Nutzt schmalen Kofferraum als Einzelkiste voll aus
+        });
+      }
+
+      // --- Regel 5: Material-Präferenz (Holz vs. Nicot/Segeberger) ---
+      if (ans.material_feel === "wood") {
+        Object.values(SYSTEMS).forEach((sys) => {
+          if (sys.id.includes("nicot")) {
+            scores[sys.id] -= 10;
+          } else {
+            scores[sys.id] += 5;
+          }
+        });
+      } else if (ans.material_feel === "plastic_foam") {
+        scores.dadant_blatt_nicot_10 += 12;
+        scores.dadant_blatt_nicot_12 += 12;
+        scores.dnm_10 += 9;
+        scores.dnm_15 += 10;
+        scores.dnm_flach += 8;
+        // Reine Holzsysteme abwerten
+        scores.dadant_us_10 -= 4;
+        scores.dadant_us_12 -= 4;
+        scores.zander_10 -= 4;
+        scores.zadant -= 4;
+        scores.langstroth_10 -= 4;
+      }
+
+      // --- Regel 6: Werkstatt & Selberbau ---
+      if (ans.diy_workshop === "diy_wood") {
+        Object.values(SYSTEMS).forEach((sys) => {
+          if (sys.woodSelfBuild) {
+            scores[sys.id] += 7;
+          } else {
+            scores[sys.id] -= 8;
+          }
+        });
+      }
+
+      // --- Regel 7: Bienen-Herkunft (Ableger auf Waben vs. Kunstschwarm) ---
+      if (ans.bee_source === "on_combs") {
+        Object.values(SYSTEMS).forEach((sys) => {
+          if (!sys.localWabenAvailable) {
+            scores[sys.id] -= 11; // Nicot & Langstroth schwerer auf fertigen Waben zu bekommen
+          } else {
+            scores[sys.id] += 4;
+          }
+        });
+      } else if (ans.bee_source === "swarms") {
+        // Kunstschwarm öffnet Nicot & Langstroth ohne Einschränkung
+        scores.dadant_blatt_nicot_10 += 4;
+        scores.dadant_blatt_nicot_12 += 4;
+        scores.langstroth_10 += 4;
+      }
+
+      // --- Regel 8: Imkerpate (Kompatibilitäts-Bonus statt Zwang) ---
+      if (ans.mentor_exists === "yes" && ans.mentor_system) {
+        const m = ans.mentor_system;
+        if (m === "zander") {
+          scores.zander_10 += 6;
+          scores.zadant += 6;
+          scores.zander_flach += 6;
+        } else if (m === "dnm") {
+          scores.dnm_10 += 6;
+          scores.dnm_15 += 6;
+          scores.dnm_flach += 6;
+        } else if (m === "herold") {
+          // Bingo: Herold fasst Zander UND DNM!
+          scores.zander_10 += 5;
+          scores.zadant += 5;
+          scores.zander_flach += 5;
+          scores.dnm_10 += 5;
+          scores.dnm_15 += 5;
+          scores.dnm_flach += 5;
+        } else if (m === "langstroth") {
+          // Bingo: Langstroth & Dadant US 10er sind im Grundmaß kompatibel!
+          scores.langstroth_10 += 7;
+          scores.dadant_us_10 += 7;
+        } else if (m === "dadant_us") {
+          scores.dadant_us_10 += 6;
+          scores.dadant_us_12 += 6;
+        } else if (m === "dadant_blatt") {
+          scores.dadant_blatt_nicot_10 += 7;
+          scores.dadant_blatt_nicot_12 += 7;
+        }
+      }
+
+      // Sortierung & Prozent-Normierung berechnen
+      const sorted = Object.values(SYSTEMS)
+        .map((sys) => ({
+          ...sys,
+          score: Math.max(1, scores[sys.id])
+        }))
+        .sort((a, b) => b.score - a.score);
+
+      const topScore = sorted[0].score;
+      const ranked = sorted.map((sys, idx) => {
+        // Top-Ergebnis realistisch zwischen 86 % und 98 % einordnen, Rest relativ dazu
+        const rel = sys.score / topScore;
+        const pct = idx === 0
+          ? Math.min(98, Math.max(85, Math.round(72 + topScore * 0.6)))
+          : Math.max(35, Math.round(rel * Math.min(96, Math.max(85, Math.round(72 + topScore * 0.6)))));
+        return {
+          ...sys,
+          percentage: pct
+        };
+      });
+
+      // Kompatibilitäts-Brücken & "Bingo"-Hinweise zusammenstellen
+      const bridges = buildBridges(ans, ranked[0], honeySuper, needsWarmbau);
+
+      return {
+        winner: ranked[0],
+        alternatives: ranked.slice(1, 5),
+        honeySuper,
+        orientation: needsWarmbau ? "Warmbau (Waben quer zum Flugloch)" : "Kaltbau (Waben längs zum Flugloch)",
+        bridges
+      };
+    }
+
+    /**
+     * Erzeugt die speziellen "Bingo"-Brücken & Praxishinweise
+     */
+    function buildBridges(ans, winner, honeySuper, needsWarmbau) {
+      const bridges = [];
+
+      // 1. Brücke: Vorhandenes Material
+      if (ans.existing_gear === "yes") {
+        if (ans.existing_gear_type === "zander") {
+          bridges.push({
+            type: "bingo",
+            title: "Bingo-Brücke: Deine vorhandenen Zander-Zargen weiterverwenden",
+            text: `Du musst deine alten Zander-Zargen nicht einmotten – und auch keine 30-kg-Honigräume wuchten: Nutze die Zander-Zargen als einräumigen Brutraum (oder rüste sie mit einer Aufsatzzarge zu Zadant um) und setze oben neue ${honeySuper.code}n als Honigraum auf.`
+          });
+        } else if (ans.existing_gear_type === "dnm") {
+          bridges.push({
+            type: "bingo",
+            title: "Bingo-Brücke: Vorhandenes DNM-Material clever integrieren",
+            text: `Deine vorhandenen DNM-Teile (Böden, Deckel, Zargen) passen direkt zum DNM-System: Kombiniere sie mit einem einräumigen Brutraum (DNM 1,0 oder DN 1,5) und leichten ${honeySuper.code}n im Honigraum.`
+          });
+        } else if (ans.existing_gear_type === "dadant_langstroth") {
+          bridges.push({
+            type: "bingo",
+            title: "Bingo-Brücke: 10er Dadant US & Langstroth teilen das Grundmaß",
+            text: "Falls deine vorhandenen Teile im 10er-Maß (515 × 425 mm Außenmaß) sind, passen Böden, Deckel und Honigzargen zwischen Langstroth und Dadant US 10er nahtlos zusammen."
+          });
+        }
+      }
+
+      // 2. Brücke: Imkerpate
+      if (ans.mentor_exists === "yes" && ans.mentor_system && ans.mentor_system !== "unknown") {
+        const m = ans.mentor_system;
+        if (m === "herold") {
+          bridges.push({
+            type: "bingo",
+            title: "Paten-Kompatibilität: Heroldbeute ist das Chamäleon",
+            text: "Dein Pate nutzt die Heroldbeute – darin passen sowohl Zander- als auch DNM-Rähmchen! Du musst also nicht selbst eine Heroldbeute kaufen, sondern kannst problemlos mit Zander, Zadant oder DNM starten und bleibst im Notfall trotzdem kompatibel."
+          });
+        } else if (m === "langstroth" && winner.id === "dadant_us_10") {
+          bridges.push({
+            type: "bingo",
+            title: "Paten-Kompatibilität: Langstroth ↔ Dadant US 10er",
+            text: "Dein Pate imkert mit Langstroth, und bei dir passt Dadant US 10er optimal: Beide Systeme haben identische Außenmaße – Böden, Deckel und Honigzargen sind untereinander austauschbar."
+          });
+        } else if (m === "zander" && (winner.id === "zadant" || winner.id === "zander_flach")) {
+          bridges.push({
+            type: "bingo",
+            title: "Paten-Kompatibilität: Zander-Familie bleibt kompatibel",
+            text: `Auch wenn dein Pate klassisch Zander 1,0 nutzt, bist du mit ${winner.name} bei Böden, Deckeln, Futterzargen und Honigschleuder zu 100 % kompatibel – schonst aber deinen Rücken.`
+          });
+        } else if (m === "dnm" && (winner.id === "dnm_15" || winner.id === "dnm_flach")) {
+          bridges.push({
+            type: "bingo",
+            title: "Paten-Kompatibilität: DNM-Systemfamilie",
+            text: `Mit ${winner.name} kannst du alle Standard-DNM-Honigräume, Fütterer und Böden deines Paten mitnutzen, hast aber ein ergonomischeres Brut- und Erntesystem.`
+          });
+        }
+      }
+
+      // 3. Brücke: Warmbau bei engem Bienenhaus / Wand
+      if (needsWarmbau) {
+        bridges.push({
+          type: "bingo",
+          title: "Standort-Lösung: Quadratisches Maß für bequemen Warmbau",
+          text: "Da du nur von hinten an die Beute kommst, empfiehlt sich eine quadratische Beute im Warmbau (Waben hängen quer zur Arbeitsrichtung). So kannst du Wabe für Wabe zu dir hin ziehen, ohne seitlich neben der Kiste stehen zu müssen."
+        });
+      }
+
+      // 4. Hinweis bei Nicot / Langstroth zur Kunstschwarm-Beschaffung
+      if (!winner.localWabenAvailable) {
+        bridges.push({
+          type: "warn",
+          title: "Praxis-Tipp zur Völkerbeschaffung: Kunstschwarm einplanen",
+          text: `Für ${winner.name} sind fertige Ableger auf Waben in Deutschland deutlich seltener als bei Zander, DNM oder Dadant US. Plane deinen Start daher am besten über Kunstschwärme im Frühjahr/Sommer – die bauen dein neues Wabenwerk in wenigen Tagen sauber selbst aus.`
+        });
+      }
+
+      return bridges;
+    }
+
+    /**
+     * ============================================================================
+     * 5. RENDERING DER FRAGEN & ERGEBNISSE
+     * ============================================================================
+     */
+    function render() {
+      introView.classList.add("hidden");
+      questionView.classList.add("hidden");
+      resultView.classList.add("hidden");
+
+      if (!state.started) {
+        progressWrap.classList.add("hidden");
+        introView.classList.remove("hidden");
+        return;
+      }
+
+      progressWrap.classList.remove("hidden");
+
+      if (state.finished) {
+        progressLabel.textContent = "Auswertung abgeschlossen";
+        progressPct.textContent = "100 %";
+        progressFill.style.width = "100%";
+        renderResult();
+        return;
+      }
+
+      const activeQuestions = getActiveQuestions();
+      let qIndex = activeQuestions.findIndex((q) => q.id === state.currentQuestionId);
+      if (qIndex === -1) {
+        qIndex = 0;
+        state.currentQuestionId = activeQuestions[0].id;
+      }
+
+      const currentQ = activeQuestions[qIndex];
+      const pct = Math.round((qIndex / activeQuestions.length) * 100);
+
+      progressLabel.textContent = `Frage ${qIndex + 1} von ${activeQuestions.length}`;
+      progressPct.textContent = `${pct} %`;
+      progressFill.style.width = `${pct}%`;
+
+      renderQuestion(currentQ, qIndex, activeQuestions);
+    }
+
+    function renderQuestion(question, qIndex, activeQuestions) {
+      const selectedOptionId = state.answers[question.id] || null;
+      const letters = ["A", "B", "C", "D", "E", "F", "G"];
+
+      questionView.innerHTML = `
+        <div class="fade-in">
+          <span class="q-meta-tag ${question.isBranch ? "branch-tag" : ""}">
+            ${question.category}
+          </span>
+          <h2 class="q-title">${question.title}</h2>
+          <p class="q-hint">${question.hint}</p>
+
+          <div class="options-stack" role="radiogroup" aria-label="${question.title}">
+            ${question.options
+              .map((opt, idx) => {
+                const isSelected = selectedOptionId === opt.id;
+                return `
+                  <button
+                    type="button"
+                    class="option-card ${isSelected ? "selected" : ""}"
+                    data-opt-id="${opt.id}"
+                    role="radio"
+                    aria-checked="${isSelected}"
+                  >
+                    <span class="opt-radio">${letters[idx] || idx + 1}</span>
+                    <span class="opt-text">
+                      <span class="opt-label">${opt.label}</span>
+                      <span class="opt-sub">${opt.sub}</span>
+                    </span>
+                  </button>
+                `;
+              })
+              .join("")}
+          </div>
+
+          <div class="nav-footer">
+            <button type="button" class="btn btn-secondary" id="prevBtn">
+              ← Zurück
+            </button>
+            <button type="button" class="btn btn-primary" id="nextBtn" ${!selectedOptionId ? "disabled" : ""}>
+              ${qIndex === activeQuestions.length - 1 ? "Empfehlung berechnen →" : "Weiter →"}
+            </button>
+          </div>
+        </div>
+      `;
+
+      questionView.classList.remove("hidden");
+
+      // Option auswählen
+      questionView.querySelectorAll(".option-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const chosenId = card.getAttribute("data-opt-id");
+          state.answers[question.id] = chosenId;
+
+          questionView.querySelectorAll(".option-card").forEach((c) => {
+            const match = c.getAttribute("data-opt-id") === chosenId;
+            c.classList.toggle("selected", match);
+            c.setAttribute("aria-checked", match ? "true" : "false");
+          });
+
+          document.getElementById("nextBtn").disabled = false;
+        });
+      });
+
+      // Zurück
+      document.getElementById("prevBtn").addEventListener("click", () => {
+        if (qIndex === 0) {
+          state.started = false;
+        } else {
+          state.currentQuestionId = activeQuestions[qIndex - 1].id;
+        }
+        render();
+      });
+
+      // Weiter
+      document.getElementById("nextBtn").addEventListener("click", () => {
+        if (!state.answers[question.id]) return;
+        const updatedActive = getActiveQuestions();
+        const newIdx = updatedActive.findIndex((q) => q.id === question.id);
+
+        if (newIdx < updatedActive.length - 1) {
+          state.currentQuestionId = updatedActive[newIdx + 1].id;
+        } else {
+          state.finished = true;
+        }
+        render();
+      });
+    }
+
+    function renderResult() {
+      const { winner, alternatives, honeySuper, orientation, bridges } = evaluateBeutomat();
+
+      // Für Flachzargen-Systeme den Honigraum passend formulieren
+      const honeyLabel = winner.id.includes("flach")
+        ? "Einheitliche Flachzarge (wie Brutraum)"
+        : `${honeySuper.code} (${honeySuper.weightInfo})`;
+
+      resultView.innerHTML = `
+        <div class="fade-in">
+          <!-- Hauptempfehlung -->
+          <div class="hero-result">
+            <div class="hero-top">
+              <div>
+                <div class="hero-pill">★ Deine Beutomat-Empfehlung</div>
+                <h2 class="hero-title">${winner.name}</h2>
+                <div class="hero-subtitle">+ ${honeyLabel} im Honigraum</div>
+              </div>
+              <div class="match-badge">${winner.percentage} % Übereinstimmung</div>
+            </div>
+
+            <!-- 4-Dimensionen-Steckbrief -->
+            <div class="spec-grid">
+              <div class="spec-item">
+                <span class="spec-label">1. Systemfamilie</span>
+                <span class="spec-value">${winner.family}</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">2. Brutraum-Konzept</span>
+                <span class="spec-value">${winner.broodConcept}</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">3. Honigraum-Ergonomie</span>
+                <span class="spec-value">${honeyLabel}</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">4. Material & Aufstellung</span>
+                <span class="spec-value">${winner.materialType} • ${orientation}</span>
+              </div>
+            </div>
+
+            <p class="hero-desc">${winner.summary}</p>
+
+            <div class="pros-cons-grid">
+              <div class="pc-box">
+                <h4>Warum diese Kombination passt</h4>
+                <ul>
+                  ${winner.pros.map((p) => `<li>${p}</li>`).join("")}
+                  <li>Honigraum-Wahl: ${honeySuper.reason}</li>
+                </ul>
+              </div>
+              <div class="pc-box">
+                <h4>Worauf du beim Start achten solltest</h4>
+                <ul>
+                  ${winner.cons.map((c) => `<li>${c}</li>`).join("")}
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kompatibilitäts- & Bingo-Brücken -->
+          ${
+            bridges.length > 0
+              ? `
+            <div class="bridges-stack">
+              ${bridges
+                .map(
+                  (b) => `
+                <div class="bridge-card ${b.type === "warn" ? "warn-card" : ""}">
+                  <div class="bridge-title">
+                    ${b.type === "warn" ? "⚠" : "✓"} ${b.title}
+                  </div>
+                  <p class="bridge-text">${b.text}</p>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          `
+              : ""
+          }
+
+          <!-- Top-4 Alternativen (Wahlomat-Vergleich) -->
+          <div class="ranking-box">
+            <h3>Weitere gut passende Alternativen im Vergleich</h3>
+            ${alternatives
+              .map(
+                (alt, idx) => `
+              <div class="alt-item">
+                <div class="alt-top">
+                  <span class="alt-name">${idx + 2}. ${alt.name}</span>
+                  <span class="alt-pct">${alt.percentage} %</span>
+                </div>
+                <div class="alt-bar-bg">
+                  <div class="alt-bar-fill" style="width: ${alt.percentage}%"></div>
+                </div>
+                <p class="alt-note">${alt.broodConcept} • ${alt.pros[0]}</p>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+
+          <!-- Aktionen -->
+          <div class="nav-footer">
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <button type="button" class="btn btn-primary" id="copyBtn">
+                Ergebnis kopieren
+              </button>
+              <button type="button" class="btn btn-secondary" id="restartBtn">
+                ↺ Neu starten
+              </button>
+            </div>
+            <button type="button" class="btn btn-ghost" id="editLastBtn">
+              ← Antworten anpassen
+            </button>
+          </div>
+        </div>
+      `;
+
+      resultView.classList.remove("hidden");
+
+      document.getElementById("copyBtn").addEventListener("click", () => {
+        const text = [
+          "Mein Ergebnis im Neuimker-Beutomat:",
+          `Empfehlung: ${winner.name} + ${honeyLabel} (${winner.percentage} %)`,
+          `Aufstellung: ${orientation}`,
+          `Brutraum: ${winner.broodConcept}`,
+          "",
+          "Top-Alternativen:",
+          ...alternatives.map((a, i) => `${i + 2}. ${a.name} (${a.percentage} %)`)
+        ].join("\n");
+        copyToClipboard(text);
+      });
+
+      document.getElementById("restartBtn").addEventListener("click", () => {
+        state.answers = {};
+        state.finished = false;
+        state.started = true;
+        state.currentQuestionId = QUESTIONS[0].id;
+        render();
+      });
+
+      document.getElementById("editLastBtn").addEventListener("click", () => {
+        const active = getActiveQuestions();
+        state.finished = false;
+        state.currentQuestionId = active[active.length - 1].id;
+        render();
+      });
+    }
+
+    function copyToClipboard(text) {
+      const el = document.createElement("textarea");
+      el.value = text;
+      el.style.position = "fixed";
+      el.style.opacity = "0";
+      document.body.appendChild(el);
+      el.select();
+      try {
+        document.execCommand("copy");
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2600);
+      } catch (e) {
+        // Fallback still
+      }
+      document.body.removeChild(el);
+    }
+
+    // Start-Ansicht initialisieren
+    render();
+  </script>
+</body>
+</html>
